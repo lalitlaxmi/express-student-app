@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<h1>Registered Students</h1>
+<% if (flash) { %><div class="flash"><%= flash %></div><% } %>
+<% if (!students.length) { %>
+  <p>No students yet. <a href="/students/register">Register one</a>.</p>
+<% } else { %>
+<table>
+  <tr><th>ID</th><th>Name</th><th>Email</th><th>Age</th><th>Course</th><th></th></tr>
+  <% students.forEach(s => { %>
+  <tr>
+    <td><%= s.id %></td><td><%= s.name %></td><td><%= s.email %></td><td><%= s.age %></td><td><%= s.course %></td>
+    <td><form method="POST" action="/students/<%= s.id %>/delete"><button class="btn danger">Delete</button></form></td>
+  </tr>
+  <% }) %>
+</table>
+<% } %>
+<%- include('partials/footer') %>

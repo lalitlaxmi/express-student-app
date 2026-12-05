@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<h1>Register</h1>
+<% if (errors.length) { %>
+  <div class="errors"><ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul></div>
+<% } %>
+<form method="POST" action="/students/register" novalidate>
+  <label>Name <input type="text" name="name" value="<%= old.name || '' %>"></label>
+  <label>Email <input type="email" name="email" value="<%= old.email || '' %>"></label>
+  <label>Age <input type="number" name="age" value="<%= old.age || '' %>"></label>
+  <label>Course
+    <select name="course">
+      <% ['Computer Science','Information Technology','Electronics','Mechanical'].forEach(c => { %>
+        <option <%= old.course === c ? 'selected' : '' %>><%= c %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Password <input type="password" name="password"></label>
+  <label>Confirm Password <input type="password" name="confirmPassword"></label>
+  <button class="btn" type="submit">Submit</button>
+</form>
+<%- include('partials/footer') %>
